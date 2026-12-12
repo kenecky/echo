@@ -8,8 +8,11 @@ Sprache der Oberfläche und der Kommunikation mit dem Nutzer: **Deutsch**. Der N
 
 `index.html` ist der Prototyp aus dem Chat: eine einzelne Datei ohne Build-Schritt und ohne Abhängigkeiten (HTML, CSS und JS inline). Alles läuft im Browser, es gibt keinen Server.
 
-- **Sounds:** werden per Web Audio API selbst erzeugt (`SOUNDS`-Array): Level-Up, Sirene, Boing, Ding-Dong, Fallende Bombe, Mini-Melodie, Herzschlag. Eigene Sounds kann man per Datei laden.
-- **Ablauf einer Runde:** Sound anhören → Countdown 3-2-1 → Aufnahme (MediaRecorder) → Auswertung → Ergebnis mit Teilwerten und Kurvenvergleich.
+- **Sounds:** 37 Stück, alle per Web Audio API selbst erzeugt (`SOUNDS`-Array, Bausteine `osc`, `notes`, `pling`, `blip`, `noise`, `filt`, `lfo`). `getBuf()` gleicht die Lautstärke an. Eigene Sounds laden gibt es nicht mehr (keine Auswahl mehr).
+- **Hauptmenü:** allein oder zu zweit (mit Namen), 1/3/5/10 Sounds (zu zweit: pro Spieler). Einstellungen in localStorage `echo-cfg`.
+- **Durchgang:** Sounds werden zufällig gezogen, keiner doppelt. Zu zweit abwechselnd, jeder bekommt andere Sounds (gegen Abhören). Jeder Sound wird nur einmal gehört (kein „Nur anhören“). Wird nichts gehört, darf man die Runde wiederholen.
+- **Ablauf einer Runde:** „Sound abspielen“ → Countdown 3-2-1 → Aufnahme (MediaRecorder) → Auswertung → Ergebnis mit Teilwerten und Kurvenvergleich → „Weiter“.
+- **Endauswertung:** Tabelle je Sound, Summe und Durchschnitt; zu zweit nebeneinander mit Sieger.
 - **Zeitachse / Wellenform (vom Nutzer so gewünscht, nicht ändern ohne Rückfrage):**
   - Die Nulllinie liegt in der Mitte, die Ausschläge gehen gespiegelt nach oben und unten, Balken nach Lautstärke.
   - Ein pinker Abspielstrich läuft von links nach rechts über die gesamte Zeitachse.
@@ -22,7 +25,7 @@ Sprache der Oberfläche und der Kommunikation mit dem Nutzer: **Deutsch**. Der N
   - Gewichtung: Melodie 55 % (skaliert damit, wie viel Tonhöhe das Original überhaupt hat), Lautstärkeverlauf 25 %, Timing 12 %, Klang 8 %. Danach eine Kurve `^0.8`, das Ergebnis wird auf 1–100 begrenzt.
   - Bisher nur mit künstlichen Signalen getestet, noch nicht mit echten Stimmen. Falsche Versuche bekommen noch eher zu viele Punkte.
 - **Mikrofon:** braucht HTTPS oder localhost. In der claude.ai-Artefakt-Vorschau ist es gesperrt, deshalb gibt es dort als Ausweg einen Datei-Upload (`capture`).
-- **Verlauf:** Die letzten 20 Versuche liegen in localStorage unter dem Schlüssel `nachmach-hist`.
+- **Verlauf:** Die letzten 20 Durchgänge liegen in localStorage unter `echo-runs`.
 
 ## Wichtig
 
@@ -34,5 +37,5 @@ Sprache der Oberfläche und der Kommunikation mit dem Nutzer: **Deutsch**. Der N
 1. GitHub Pages aktivieren und am Handy mit echter Stimme testen.
 2. Bewertung mit echten Aufnahmen kalibrieren (Feedback vom Nutzer: zu streng oder zu großzügig pro Sound).
 3. Code in Module aufteilen (Audio, Analyse, Oberfläche), sobald die Datei zu groß wird. Ohne Build-Schritt bleiben, solange es geht.
-4. Spielmodus: mehrere Runden mit Gesamtpunkten, mehr Sounds und Sound-Pakete.
+4. ~~Spielmodus mit mehreren Runden~~ (erledigt). Offen: Sound-Pakete, noch mehr Sounds.
 5. Multiplayer: Räume mit Code und Echtzeit-Abgleich (z. B. Supabase oder Firebase). Jeder nimmt lokal auf, nur die Punkte werden synchronisiert.
